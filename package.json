@@ -1,0 +1,33 @@
+{
+  "name": "pi-autopair",
+  "version": "0.1.0",
+  "description": "Auto-close brackets, quotes and ``` fences in Pi's prompt editor; composes with pi-vim-editor.",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "autopairs",
+    "auto-close",
+    "brackets",
+    "quotes",
+    "editor",
+    "nvim-autopairs"
+  ],
+  "author": "aemonge",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aemonge/pi-autopair.git"
+  },
+  "homepage": "https://github.com/aemonge/pi-autopair#readme",
+  "bugs": {
+    "url": "https://github.com/aemonge/pi-autopair/issues"
+  },
+  "files": ["extensions", "demo/*.gif", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": { "node": ">=22.18" },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "pi": { "extensions": ["./extensions/autopair.ts"], "image": "demo/autopair.gif" }
+}
