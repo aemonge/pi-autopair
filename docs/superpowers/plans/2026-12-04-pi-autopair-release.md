@@ -1,6 +1,6 @@
 # pi-autopair Release Prep Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Make `pi-autopair` publishable and releasable: stranger-facing docs, MIT license, changelog, npm metadata, VHS demo tapes with a Makefile, and one commit on `main`.
 
@@ -39,12 +39,12 @@
 
 - Produces: `demo/autopair.gif` and `demo/vim.gif` as the only demo file names referenced anywhere.
 
-- [ ] **Step 1: package.json** — add `"author": "aemonge"`, `"repository": {"type": "git", "url": "git+https://github.com/aemonge/pi-autopair.git"}`, `"homepage": "https://github.com/aemonge/pi-autopair#readme"`, `"bugs": {"url": "https://github.com/aemonge/pi-autopair/issues"}`, `"files": ["extensions", "demo/*.gif", "README.md", "LICENSE", "CHANGELOG.md"]`; extend keywords with `autopairs`, `auto-close`, `brackets`, `quotes`, `editor`, `nvim-autopairs`; `"pi": {"extensions": ["./extensions/autopair.ts"], "image": "demo/autopair.gif"}`. Keep name, version, type, license, engines, peerDependencies unchanged.
-- [ ] **Step 2: LICENSE** — MIT text, `Copyright (c) 2026 aemonge`.
-- [ ] **Step 3: CHANGELOG.md** — `# Changelog`, then `## [0.1.0] - 2026-12-04` listing: bracket and quote pairs, quotes after a word char stay closing, ``` fence with the closing fence below, skip-over, Backspace on an empty pair, pass-through for paste / open autocomplete / `ctrl+]` jump targets, composes with pi-vim-editor.
-- [ ] **Step 4: .gitignore** — `node_modules/`, `*.log`, `.DS_Store`.
-- [ ] **Step 5: README.md** (no length cap) — title, badges (npm version, MIT), one-line pitch, the two GIFs, Features, Install (`pi install npm:pi-autopair`; local development: `pi install .`), How it works (decorates the active editor in place; must load before other editor packages; with pi-vim-editor pairing fires only in INSERT), Caveats (rebound keys as in the current README; `ctrl+]` jump target passes through; autocomplete menu open → key passes through; paste untouched), Not supported (current list), Development (`make test`, `make demo`, `make pack`), License.
-- [ ] **Step 6: Verify** — `npm pack --dry-run` shows the expected files only; `node --test tests/core.test.ts` → 46 pass.
+- [x] **Step 1: package.json** — add `"author": "aemonge"`, `"repository": {"type": "git", "url": "git+https://github.com/aemonge/pi-autopair.git"}`, `"homepage": "https://github.com/aemonge/pi-autopair#readme"`, `"bugs": {"url": "https://github.com/aemonge/pi-autopair/issues"}`, `"files": ["extensions", "demo/*.gif", "README.md", "LICENSE", "CHANGELOG.md"]`; extend keywords with `autopairs`, `auto-close`, `brackets`, `quotes`, `editor`, `nvim-autopairs`; `"pi": {"extensions": ["./extensions/autopair.ts"], "image": "demo/autopair.gif"}`. Keep name, version, type, license, engines, peerDependencies unchanged.
+- [x] **Step 2: LICENSE** — MIT text, `Copyright (c) 2026 aemonge`.
+- [x] **Step 3: CHANGELOG.md** — `# Changelog`, then `## [0.1.0] - 2026-12-04` listing: bracket and quote pairs, quotes after a word char stay closing, ``` fence with the closing fence below, skip-over, Backspace on an empty pair, pass-through for paste / open autocomplete / `ctrl+]` jump targets, composes with pi-vim-editor.
+- [x] **Step 4: .gitignore** — `node_modules/`, `*.log`, `.DS_Store`.
+- [x] **Step 5: README.md** (no length cap) — title, badges (npm version, MIT), one-line pitch, the two GIFs, Features, Install (`pi install npm:pi-autopair`; local development: `pi install .`), How it works (decorates the active editor in place; must load before other editor packages; with pi-vim-editor pairing fires only in INSERT), Caveats (rebound keys as in the current README; `ctrl+]` jump target passes through; autocomplete menu open → key passes through; paste untouched), Not supported (current list), Development (`make test`, `make demo`, `make pack`), License.
+- [x] **Step 6: Verify** — `npm pack --dry-run` shows the expected files only; `node --test tests/core.test.ts` → 46 pass.
 
 ### Task 2: Demo tapes and Makefile
 
@@ -52,14 +52,14 @@
 
 - Create: `demo/autopair.tape`, `demo/vim.tape`, `Makefile`
 
-- [ ] **Step 1: common tape header** (both) — `Output demo/<name>.gif`, `Set Shell "bash"`, `Set FontSize 14`, `Set Width 1000`, `Set Height 620`, `Set Framerate 30`, `Set TypingSpeed 90ms`; a comment line giving the fallback launch (plain `pi -e .` on the normal config) for when the clean agent dir doesn't start.
-- [ ] **Step 2: autopair.tape** — `Type "PI_CODING_AGENT_DIR=$(mktemp -d) pi -e ."`, `Enter` (launch only), `Sleep 5s`, `Type "call("`, `Sleep 500ms`, `Type "sum("`, `Type "x, y"`, `Sleep 500ms`, `Type ")"` (skip-over), `Sleep 500ms`, `Type ")"`, `Sleep 800ms`, `Ctrl+j`, `Sleep 300ms`, `Type "```"`, `Sleep 1s`, `Type "ts"`, `Sleep 800ms`, `Type "("`, `Sleep 600ms`, `Backspace`, `Sleep 2s`, `Ctrl+c`, `Sleep 300ms`, `Ctrl+c`.
-- [ ] **Step 3: vim.tape** — launch `PI_CODING_AGENT_DIR=$(mktemp -d) pi -e . -e npm:pi-vim-editor`, `Enter`, `Sleep 9s`, `Type "x("`, `Sleep 600ms`, `Backspace`, `Sleep 400ms`, `Escape`, `Sleep 800ms`, `Type "("`, `Sleep 1s`, `Type "i"`, `Sleep 300ms`, `Type "("`, `Sleep 1500ms`, `Ctrl+c`, `Sleep 300ms`, `Ctrl+c`.
-- [ ] **Step 4: Makefile** — targets `test` (`node --test tests/core.test.ts`), `demo` (`vhs demo/autopair.tape` then `vhs demo/vim.tape`), `pack` (`npm pack --dry-run`); tab-indented recipes; `.PHONY`.
-- [ ] **Step 5: Verify** — `make test` passes; `make -n demo` prints both vhs lines; note that tape syntax cannot be executed here (no pty).
+- [x] **Step 1: common tape header** (both) — `Output demo/<name>.gif`, `Set Shell "bash"`, `Set FontSize 14`, `Set Width 1000`, `Set Height 620`, `Set Framerate 30`, `Set TypingSpeed 90ms`; a comment line giving the fallback launch (plain `pi -e .` on the normal config) for when the clean agent dir doesn't start.
+- [x] **Step 2: autopair.tape** — `Type "PI_CODING_AGENT_DIR=$(mktemp -d) pi -e ."`, `Enter` (launch only), `Sleep 5s`, `Type "call("`, `Sleep 500ms`, `Type "sum("`, `Type "x, y"`, `Sleep 500ms`, `Type ")"` (skip-over), `Sleep 500ms`, `Type ")"`, `Sleep 800ms`, `Ctrl+j`, `Sleep 300ms`, `Type "```"`, `Sleep 1s`, `Type "ts"`, `Sleep 800ms`, `Type "("`, `Sleep 600ms`, `Backspace`, `Sleep 2s`, `Ctrl+c`, `Sleep 300ms`, `Ctrl+c`.
+- [x] **Step 3: vim.tape** — launch `PI_CODING_AGENT_DIR=$(mktemp -d) pi -e . -e npm:pi-vim-editor`, `Enter`, `Sleep 9s`, `Type "x("`, `Sleep 600ms`, `Backspace`, `Sleep 400ms`, `Escape`, `Sleep 800ms`, `Type "("`, `Sleep 1s`, `Type "i"`, `Sleep 300ms`, `Type "("`, `Sleep 1500ms`, `Ctrl+c`, `Sleep 300ms`, `Ctrl+c`.
+- [x] **Step 4: Makefile** — targets `test` (`node --test tests/core.test.ts`), `demo` (`vhs demo/autopair.tape` then `vhs demo/vim.tape`), `pack` (`npm pack --dry-run`); tab-indented recipes; `.PHONY`.
+- [x] **Step 5: Verify** — `make test` passes; `make -n demo` prints both vhs lines; note that tape syntax cannot be executed here (no pty).
 
 ### Task 3: Review and commit (main session)
 
-- [ ] `reviewer` over every new or changed file.
-- [ ] `git init -b main`, `git add -A`, inspect `git status --short`, `git commit -m "feat: pi-autopair 0.1.0 — auto-close brackets, quotes and ``` fences in Pi's prompt editor"`.
-- [ ] Hand-off lines for aemonge: `make demo` → commit the GIFs → `git tag -a v0.1.0` → `git remote add origin git@github.com:aemonge/pi-autopair.git && git push -u origin main --tags` → `npm publish` → release from the tag.
+- [x] `reviewer` over every new or changed file.
+- [x] `git init -b main`, `git add -A`, inspect `git status --short`, `git commit -m "feat: pi-autopair 0.1.0 — auto-close brackets, quotes and ``` fences in Pi's prompt editor"`.
+- aemonge (outside the agent sandbox): `make demo` → commit the GIFs → `git tag -a v0.1.0` → `git remote add origin git@github.com:aemonge/pi-autopair.git && git push -u origin main --tags` → `npm publish` → release from the tag.
